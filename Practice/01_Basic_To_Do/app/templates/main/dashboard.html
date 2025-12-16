@@ -1,0 +1,59 @@
+{% extends 'layouts/base.html' %}
+{% block title %}Dashboard - Project Zenith{% endblock %}
+{% block content %}
+<div class="w-full max-w-4xl mx-auto">
+    <div class="aether-glass p-6 md:p-8">
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-white">Welcome, {{ current_user.username }}.</h1>
+            <p class="text-gray-300">The cosmos is ready for you.</p>
+            <form method="POST" action="" class="mt-6 flex items-center gap-2">
+                {{ form.hidden_tag() }}
+                <div class="relative w-full">
+                    {{ form.content(class="form-input w-full rounded-full px-6 py-3 text-white placeholder-gray-400") }}
+                </div>
+                {{ form.submit(class="bg-cyan-400 text-slate-900 font-semibold py-3 px-6 rounded-full hover:bg-cyan-300 transition-all cursor-pointer flex-shrink-0") }}
+            </form>
+        </div>
+        <div class="space-y-6">
+            <div>
+                <h2 class="text-xl font-semibold text-white mb-4">Active Tasks</h2>
+                <div class="space-y-3">
+                    {% set active_tasks = tasks|selectattr('is_completed', 'equalto', false)|list %}
+                    {% if active_tasks %}
+                        {% for task in active_tasks %}
+                        <div class="task-card flex items-center bg-slate-800/40 p-4 rounded-lg border border-slate-700/80">
+                            <a href="{{ url_for('main.complete_task', task_id=task.id) }}" class="progress-ring mr-4 flex-shrink-0"></a>
+                            <p class="text-white flex-grow">{{ task.content }}</p>
+                            <a href="{{ url_for('main.delete_task', task_id=task.id) }}" class="text-gray-500 hover:text-red-400 transition-colors ml-4">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            </a>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-gray-400 text-sm italic">Your nexus is clear. Add a task above to begin.</p>
+                    {% endif %}
+                </div>
+            </div>
+            <div>
+                <h2 class="text-xl font-semibold text-white mb-4">Completed</h2>
+                <div class="space-y-3">
+                    {% set completed_tasks = tasks|selectattr('is_completed', 'equalto', true)|list %}
+                    {% if completed_tasks %}
+                        {% for task in completed_tasks %}
+                        <div class="flex items-center bg-slate-800/20 p-4 rounded-lg border border-slate-800/50 opacity-60">
+                            <div class="progress-ring-completed mr-4 flex-shrink-0"></div>
+                            <p class="text-gray-400 line-through flex-grow">{{ task.content }}</p>
+                            <a href="{{ url_for('main.delete_task', task_id=task.id) }}" class="text-gray-600 hover:text-red-400 transition-colors ml-4">
+                               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            </a>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-gray-400 text-sm italic">No tasks completed yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

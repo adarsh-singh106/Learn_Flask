@@ -1,0 +1,170 @@
+/* --------- Reset & Base Styles --------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --------- Header --------- */
+header {
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 0 15px #0ff;
+}
+
+header a {
+    color: #0ff;
+    margin-left: 1rem;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+header a:hover {
+    text-shadow: 0 0 10px #0ff;
+}
+
+/* --------- Footer --------- */
+footer {
+    margin-top: auto;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+    text-align: center;
+    padding: 1rem;
+    box-shadow: 0 0 15px #0ff;
+}
+
+/* --------- Container / Forms --------- */
+.container {
+    max-width: 450px;
+    margin: 5% auto;
+    background: rgba(255,255,255,0.05);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(0,255,255,0.2);
+    backdrop-filter: blur(20px);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #0ff;
+    text-shadow: 0 0 10px #0ff;
+}
+
+form label {
+    display: block;
+    margin: 0.5rem 0 0.2rem;
+}
+
+form input {
+    width: 100%;
+    padding: 0.8rem;
+    border-radius: 10px;
+    border: none;
+    margin-bottom: 1rem;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    transition: 0.3s;
+}
+
+form input:focus {
+    outline: none;
+    background: rgba(0,255,255,0.1);
+    box-shadow: 0 0 10px #0ff;
+}
+
+form button {
+    width: 100%;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 10px;
+    background: #0ff;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+form button:hover {
+    box-shadow: 0 0 15px #0ff;
+    transform: translateY(-2px);
+}
+
+form a {
+    color: #0ff;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+    margin-top: 0.5rem;
+}
+
+.flash {
+    background: rgba(255,0,255,0.2);
+    padding: 1rem;
+    border-radius: 8px;
+    margin: 1rem auto;
+    text-align: center;
+    color: #fff;
+    width: 80%;
+    max-width: 450px;
+}
+
+.flash.success { background-color: rgba(0, 255, 127, 0.2); color: #0f0; }
+.flash.danger { background-color: rgba(255, 0, 0, 0.2); color: #f00; }
+.flash.info { background-color: rgba(0, 191, 255, 0.2); color: #0ff; }
+.flash.warning { background-color: rgba(255, 255, 0, 0.2); color: #ff0; }
+
+/* --------- Dashboard --------- */
+.dashboard-card {
+    background: rgba(0,255,255,0.1);
+    padding: 2rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0,255,255,0.3);
+    margin: 2rem auto;
+    max-width: 500px;
+}
+
+.dashboard-card h3 {
+    color: #0ff;
+    text-shadow: 0 0 15px #0ff;
+    margin-bottom: 1rem;
+}
+
+.dashboard-card a {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.7rem 1.5rem;
+    background: #0ff;
+    color: #000;
+    border-radius: 10px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.dashboard-card a:hover {
+    box-shadow: 0 0 20px #0ff;
+    transform: translateY(-2px);
+}
+
+/* --------- Responsive --------- */
+@media (max-width: 500px) {
+    .container {
+        margin: 10% 1rem;
+        padding: 1.5rem;
+    }
+}

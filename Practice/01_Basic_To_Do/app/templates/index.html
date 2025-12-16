@@ -1,0 +1,21 @@
+{% extends 'layouts/base.html' %}
+{% block title %}Project Zenith - A New Conversation{% endblock %}
+{% block content %}
+<div class="w-full text-center">
+    <section class="min-h-screen flex flex-col items-center justify-center text-center -mt-24">
+        <div class="max-w-3xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white leading-tight">
+                What if your to-do list was a <span class="text-cyan-400 text-glow">conversation</span>, not a command?
+            </h1>
+            <p class="mt-6 text-lg text-gray-300 max-w-xl mx-auto">
+                Project Zenith is a sanctuary for your intentions, designed to understand you, not just remind you.
+            </p>
+            <div class="mt-10">
+                <a href="{{ url_for('auth.register') }}" class="bg-cyan-400 text-slate-900 font-semibold py-3 px-8 rounded-full hover:bg-cyan-300 transition-all shadow-[0_0_20px_rgba(0,245,255,0.4)]">
+                    Begin Your Ascent
+                </a>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

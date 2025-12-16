@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flask Login</title>
+</head>
+<body>
+    <h1>Welcome to Ash's Login Page</h1>
+    <form action="/submit" method="post">  <!--method = post data send  -->
+<!-- action = /submit is the backend route , where we recive the data sen tby user via html -->
+        <label for="name">Enter your name:</label>
+        <input type="text" id="name" name="username" required>
+        <br><br>
+
+        <label for="password">Enter your password:</label>
+        <input type="password" id="password" name="password" required>
+        <br><br>
+
+        <button type="submit">Login</button>
+    </form>
+</body>
+</html>

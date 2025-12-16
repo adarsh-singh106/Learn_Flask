@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}To-Do{% endblock %}
+{% block content %}
+<div class="container">
+    <form method="post" action="{{ url_for('todo_bp.create')}}">
+        <label for="task">Task</label>
+        <input type="text" id="task" name="task" required>
+        <label for="deadline">deadline</label>
+        <input type="date" id="Deadline" name="deadline" required>
+        <label for="completed">Completed?</label>
+        <input type="checkbox" id="completed" name="completed">
+        <button type="submit">Add Task</button>
+    </form>
+</div>
+{% endblock %}

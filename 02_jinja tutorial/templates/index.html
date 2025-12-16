@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+</head>
+
+<body>
+    <header>
+        <h1>Welcome To Get ScoreCard.com</h1>
+    </header>
+    <hr>
+    <main>
+        <!-- The comma , after post is wrong. -->
+    <form method="post" action="/submit"> 
+        <!-- Get Student Name -->
+        <label for="student">Student Name : </label>
+        <input type="text" name="student" id="student" placeholder="Student Name"><br><br>
+        <!-- Get Maths Marks -->
+        <label for="math">maths : </label>
+        <input type="number" name="math" id="math" min="0" placeholder="0-100" max="100"><br><br>
+        <!-- Get Science marks  -->
+        <label for="science">Science : </label>
+        <input type="number" name="science" id="science" placeholder="0-100" min="0" max="100"><br><br>
+        <!-- Get English marks  -->
+        <label for="english">English : </label>
+        <input type="number" name="english" id="english" placeholder="0-100" min="0" max="100"><br><br>
+        <hr>
+        <input type="submit" value="submit">
+    </form>
+</main>
+</body>
+
+<footer>
+    All Rights are Reserved By ash , But who cares
+</footer>
+
+</html>

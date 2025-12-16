@@ -1,0 +1,13 @@
+Main Issues You Had
+
+❌ Used {% blockend %} instead of {% endblock %} (Jinja will throw an error).
+
+❌ url_for() should take function names, not paths like '/'.
+
+❌ For static files (CSS, JS, images), always use {{ url_for('static', filename='...') }}.
+
+❌ Missing {% extends "base.html" %} in child templates.
+
+❌ Feedback form should ideally use method="POST" (GET is insecure for sensitive input).
+
+❌ In titles, don’t put <h2> — just text inside {% block title %}.

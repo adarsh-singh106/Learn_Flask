@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: sans-serif; color: #333; }
+        .container { padding: 20px; border: 1px solid #ddd; max-width: 600px; margin: auto; }
+        .button { background-color: #00f5ff; color: #000; padding: 10px 20px; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Welcome to Project Zenith, {{ user.username }}!</h2>
+        <p>Thank you for creating your nexus. Please click the button below to verify your email address and activate your account.</p>
+        <p>This link will expire in 1 hour.</p>
+        <p>
+            <a href="{{ verify_url }}" class="button">Verify Email Nexus</a>
+        </p>
+        <p>If you did not create this account, please ignore this email.</p>
+        <p>Best,<br>The Zenith Architect</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Home{% endblock %}</title>
+    <!-- for css and js styling -->
+     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+    <header>
+        <div class="logo">🐳LBAUN</div>
+        <nav>
+            <ul>
+                <li><a href="{{url_for('todo_bp.index')}}">Home</a></li>
+                <li><a href="{{url_for('todo_bp.dashboard')}}">Dashboard</a></li>
+                <li><a href="{{url_for('todo_bp.login')}}">Login</a></li>
+                <li><a href="{{url_for('todo_bp.register')}}">Register</a></li>
+                <li><a href="{{url_for('todo_bp.create')}}">Create Tasks</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>All Rights Are Reserved By Ash Bhai</footer>
+
+</body>
+
+</html>

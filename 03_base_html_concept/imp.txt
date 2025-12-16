@@ -1,0 +1,10 @@
+1. header , main , footer are written in body tag
+2. to redirect user from home to other web Page
+    ---> use url_for in jinja Notation
+3. With base.html
+
+You put the common layout (header, footer, CSS, scripts, etc.) 
+in one file (base.html).
+
+Then other HTML pages (child templates) only define the unique part
+ — the content between {% block content %}{% endblock %}

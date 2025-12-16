@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Provide Your Feedback{% endblock %}
+
+{% block content %}
+<h1>Feedback Form</h1>
+<form action="{{ url_for('submit_form') }}" method="post">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" required><br><br>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required><br><br>
+
+    <label for="thoughts">Your Thoughts:</label>
+    <textarea id="thoughts" name="thoughts" rows="6" required></textarea><br><br>
+
+    <button type="submit">Submit Feedback</button>
+</form>
+{% endblock %}

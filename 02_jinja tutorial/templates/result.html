@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>result</title>
+</head>
+<header>
+    <h1>result</h1>
+    <h3>Welcome to dashbord !!! {{name}}</h3>
+</header>
+<hr>
+<main>
+    <table>
+        <thead>
+            <tr>
+                <td>S/R No.</td>
+                <td>Subject</td>
+                <td>Marks</td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>Math</td>
+                <td>{{math}}</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Science</td>
+                <td>{{science}}</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>English</td>
+                <td>{{english}}</td>
+            </tr>
+        </tbody>
+    </table>
+    <br><br>
+</main>
+<hr>
+{% if is_topper == "max" %}
+<p>You Are a Topper. You Will Get Haremm</p>
+{% elif is_topper == "mid" %}
+<p>You are Just Good enough to Get Friend Zone</p>
+{% else %}
+<p>You Suck! Go Study Bastard</p>
+{% endif %}
+
+
+
+<body>
+
+</body>
+
+</html>

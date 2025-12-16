@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Set New Password{% endblock %}
+{% block content %}
+<div class="container">
+    <h2>Set New Password</h2>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <label for="password">New Password</label>
+        {{ form.password }}
+        <label for="confirm">Confirm Password</label>
+        {{ form.confirm }}
+        <button type="submit">Reset Password</button>
+        <a href="{{ url_for('auth_bp.login') }}">Back to Login</a>
+    </form>
+</div>
+{% endblock %}

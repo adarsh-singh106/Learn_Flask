@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}DashBoard{% endblock %}
+{% block content %}
+<div class="container">
+    <h2>Your Tasks</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Tasks</th>
+                <th>DeadLine</th>
+                <th>Completed?</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for task in tasks %}
+            <tr>
+                <td>{{ task.task_name }}</td>
+                <td>{{ task.deadline }}</td>
+                {% if task.is_done %}
+                    <td>Done</td>
+                {% else %}
+                    <td>Not Done</td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <hr><br><br>
+    <h3>--------------Add Tasks----------------- </h3>
+    <a href="{{url_for('todo_bp.create')}}">Create Tasks</a>
+    
+</div>
+{% endblock %}
